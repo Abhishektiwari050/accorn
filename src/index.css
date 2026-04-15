@@ -1,0 +1,63 @@
+@import url('https://api.fontshare.com/v2/css?f[]=clash-grotesk@400,500,600,700&f[]=general-sans@400,500,600,700&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&display=swap');
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "General Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Clash Grotesk", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+
+  --color-beige: #E3E2DE;
+  --color-dark: #1B0E0D;
+  --color-accent: #C72A09;
+  --color-neon: #31EF07;
+  --color-brown: #61220F;
+  --color-gray-light: #D9D9D9;
+
+  --ease-custom: cubic-bezier(0.165, 0.84, 0.44, 1);
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+  body {
+    @apply bg-beige text-dark font-sans antialiased overflow-x-hidden;
+  }
+}
+
+.hover-underline-neon {
+  position: relative;
+  display: inline-block;
+}
+
+.hover-underline-neon::after {
+  content: '';
+  position: absolute;
+  width: 100%;
+  transform: scaleX(0);
+  height: 2px;
+  bottom: 0;
+  left: 0;
+  background-color: var(--color-neon);
+  transform-origin: bottom right;
+  transition: transform 0.5s var(--ease-custom);
+}
+
+.hover-underline-neon:hover::after {
+  transform: scaleX(1);
+  transform-origin: bottom left;
+}
+
+.blend-difference {
+  mix-blend-mode: difference;
+  color: var(--color-beige);
+}
+
+.image-hover-scale {
+  transition: transform 0.7s var(--ease-custom);
+}
+
+.group:hover .image-hover-scale {
+  transform: scale(1.05);
+}
